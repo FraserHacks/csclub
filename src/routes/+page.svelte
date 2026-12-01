@@ -65,6 +65,8 @@
 	});
 
 	const pastMeetings = meetings.filter((m) => !m.upcoming);
+	const latestMeetings = [...meetings].reverse();
+	const shortDate = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 	const stats = $derived([
 		[pastMeetings.length, 'meetings done'],
 		[data.members.length, 'members'],
@@ -72,18 +74,12 @@
 	]);
 	const bgRows = ['Build ✦ Code ✦ Solder ✦ Print ✦ Hack ✦ ', 'Win prizes ✦ Get ECs ✦ Free trinkets ✦ '];
 	let slides;
-	let paused = false;
 	function slide(dir) {
 		const step = slides.firstElementChild.offsetWidth + parseFloat(getComputedStyle(slides).columnGap);
 		const atEnd = slides.scrollLeft + slides.clientWidth >= slides.scrollWidth - 4;
 		if (dir > 0 && atEnd) slides.scrollTo({ left: 0, behavior: 'smooth' });
 		else slides.scrollBy({ left: dir * step, behavior: 'smooth' });
 	}
-	onMount(() => {
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const timer = setInterval(() => paused || slide(1), 3200);
-		return () => clearInterval(timer);
-	});
 
 	let counts = $state(null);
 	onMount(() => {
@@ -213,9 +209,9 @@
 					<button class="m-arrow" aria-label="Next meetings" onclick={() => slide(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
 				</div>
 			</div>
-			<ul class="m-slides" bind:this={slides} onmouseenter={() => (paused = true)} onmouseleave={() => (paused = false)} onfocusin={() => (paused = true)} onfocusout={() => (paused = false)}>
-				{#each pastMeetings as m}
-					<li><a href={m.href}><b class="echo" data-echo={String(m.n).padStart(2, '0')}>{String(m.n).padStart(2, '0')}</b><span>{m.title}</span></a></li>
+			<ul class="m-slides" bind:this={slides}>
+				{#each latestMeetings as m}
+					<li class:next={m.upcoming}><a href={m.href}><small class="m-date">{m.upcoming ? 'Next · ' : ''}{shortDate(m.date)}</small><b class="echo" data-echo={String(m.n).padStart(2, '0')}>{String(m.n).padStart(2, '0')}</b><span>{m.title}</span></a></li>
 				{/each}
 			</ul>
 		</div>
