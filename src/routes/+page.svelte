@@ -211,7 +211,7 @@
 			</div>
 			<ul class="m-slides" bind:this={slides}>
 				{#each latestMeetings as m}
-					<li class:next={m.upcoming}><a href={m.href}><small class="m-date">{m.upcoming ? 'Next · ' : ''}{shortDate(m.date)}</small><b class="echo" data-echo={String(m.n).padStart(2, '0')}>{String(m.n).padStart(2, '0')}</b><span>{m.title}</span></a></li>
+					<li class:next={m.upcoming}><a href={m.href} target={m.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><small class="m-date">{m.upcoming ? 'Next · ' : ''}{shortDate(m.date)}</small><b class="echo" data-echo={String(m.n).padStart(2, '0')}>{String(m.n).padStart(2, '0')}</b><span>{m.title}</span></a></li>
 				{/each}
 			</ul>
 		</div>

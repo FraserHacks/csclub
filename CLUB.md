@@ -37,7 +37,7 @@ Build cool things, win prizes, compete, and take home a 3D printed trinket every
 2. **[Smash Ultimate tourney](https://cs.fraserhacks.dev/meeting2):** double elimination over two Thursdays. $15 to the winner!
 3. **LED coin cell keychain:** learn to solder and design your own case.
 4. **[Personal site](https://cs.fraserhacks.dev/meeting4):** build your own website and put it online for free. Bring a laptop!
-5. **[Fusering](https://cs.fraserhacks.dev/meeting5):** design your own keyring in CAD. Hack Club prints it and ships it to you with stickers.
+5. **[Sprig](https://cs.fraserhacks.dev/meeting7):** every player is a creator. Build an original game and we'll personally mail you one!
 
 ## Competitions
 
