@@ -56,6 +56,7 @@ insert into storage.buckets (id, name, public) values ('projects', 'projects', t
 create table attendance (
 	meeting int not null,
 	member_id bigint not null references members (id) on delete cascade,
+	name text not null default '',
 	at timestamptz not null default now(),
 	primary key (meeting, member_id)
 );

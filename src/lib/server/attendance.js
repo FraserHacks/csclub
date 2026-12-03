@@ -17,8 +17,9 @@ export const attend = (meeting) => async ({ request }) => {
 	if (!hasDb() || !attendanceOpen(meeting)) return fail(403, { error: 'Attendance is closed.' });
 	const id = Number((await request.formData()).get('member'));
 	try {
-		if (!(await listMembers()).some((m) => m.id === id)) return fail(400, { error: "Couldn't find you. Ask an exec!" });
-		await markAttendance(meeting, id);
+		const member = (await listMembers()).find((m) => m.id === id);
+		if (!member) return fail(400, { error: "Couldn't find you. Ask an exec!" });
+		await markAttendance(meeting, id, member.name);
 	} catch (e) {
 		console.error(e);
 		return fail(502, { error: 'Something broke. Try again, or tell an exec!' });

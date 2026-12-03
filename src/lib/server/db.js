@@ -93,5 +93,7 @@ export async function listAttendance(meeting) {
 	return rows.map((r) => r.member_id);
 }
 
-export const markAttendance = (meeting, memberId) =>
-	db.from('attendance').upsert({ meeting, member_id: memberId }, { ignoreDuplicates: true }).then(must);
+export const markAttendance = (meeting, memberId, name) =>
+	db.from('attendance').upsert({ meeting, member_id: memberId, name }, { ignoreDuplicates: true }).then(must);
+
+export const listAllAttendance = () => db.from('attendance').select('meeting,member_id,name,at').order('at').then(must);

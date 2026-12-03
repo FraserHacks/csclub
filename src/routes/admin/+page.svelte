@@ -11,6 +11,7 @@
 	let editChosen = $state([]);
 	let addMeeting = $state('');
 	let editMeeting = $state('');
+	let attendPick = $state();
 	const thisMonth = new Date().toISOString().slice(0, 7);
 	$effect.pre(() => {
 		addMeeting = String(form?.success ? '' : (form?.meeting ?? ''));
@@ -22,8 +23,13 @@
 	const tabs = $derived([
 		['add', 'Add'],
 		['projects', `Projects (${data.projects?.length ?? 0})`],
-		['members', `Members (${data.members?.length ?? 0})`]
+		['members', `Members (${data.members?.length ?? 0})`],
+		['attendance', 'Attendance']
 	]);
+	const attendMeeting = $derived(attendPick ?? data.meetings?.findLast((m) => data.attendance.some((a) => a.meeting === m.n))?.n);
+	const attendees = $derived((data.attendance ?? []).filter((a) => a.meeting === attendMeeting));
+	const attended = (id) => data.attendance.filter((a) => a.member_id === id).length;
+	const timeOf = (at) => new Date(at).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
 	const memberRows = $derived.by(() => {
 		const q = memberQuery.trim().toLowerCase();
 		return (data.members ?? []).filter((m) => !q || [m.name, m.email, m.github].some((s) => s.toLowerCase().includes(q)));
@@ -200,11 +206,29 @@
 						<p class="empty">No projects yet.</p>
 					{/each}
 				</div>
+			{:else if tab === 'attendance'}
+				<div class="tabs">
+					{#each data.meetings.toReversed() as m}
+						<button class="tab" aria-pressed={attendMeeting === m.n} onclick={() => (attendPick = m.n)}>{String(m.n).padStart(2, '0')} · {m.title} ({data.attendance.filter((a) => a.meeting === m.n).length})</button>
+					{/each}
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>#</th><th>Name</th><th>Signed in</th><th>Meetings</th></tr></thead>
+						<tbody>
+							{#each attendees as a, i (a.member_id)}
+								<tr><td>{i + 1}</td><td><b>{a.name || memberName(String(a.member_id)) || '(removed)'}</b></td><td>{timeOf(a.at)}</td><td>{attended(a.member_id)}</td></tr>
+							{:else}
+								<tr><td colspan="4">No one marked attendance for this meeting.</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
 			{:else}
 				<input class="search" type="search" placeholder="search members..." aria-label="Search members" bind:value={memberQuery}>
 				<div class="table-wrap">
 					<table>
-						<thead><tr><th>Name</th><th>Email</th><th>Gr</th><th>GitHub</th><th>Role</th><th>Projects</th><th>Hidden</th></tr></thead>
+						<thead><tr><th>Name</th><th>Email</th><th>Gr</th><th>GitHub</th><th>Role</th><th>Projects</th><th>Meetings</th><th>Hidden</th></tr></thead>
 						<tbody>
 							{#each memberRows as m (m.id)}
 								<tr class:hidden={m.hidden}>
@@ -214,6 +238,7 @@
 									<td>{#if m.github}<a href="https://github.com/{m.github}" target="_blank" rel="noopener">@{m.github}</a>{/if}</td>
 									<td>{m.role}{m.exec ? ' ★' : ''}</td>
 									<td>{builds(m.id) + m.projects.length}</td>
+									<td>{attended(m.id)}</td>
 									<td>{m.hidden ? 'yes' : ''}</td>
 								</tr>
 							{/each}

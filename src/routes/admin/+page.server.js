@@ -1,18 +1,19 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { madeDate, meetings } from '#lib/data.js';
 import { checkPassword, hasAdmin, isAdmin, login, logout } from '#lib/server/admin.js';
-import { createProject, deleteImage, deleteProject, getProject, hasDb, listAllMembers, listProjects, updateProject, uploadImage } from '#lib/server/db.js';
+import { createProject, deleteImage, deleteProject, getProject, hasDb, listAllAttendance, listAllMembers, listProjects, updateProject, uploadImage } from '#lib/server/db.js';
 
 const MAX_IMAGE = 4 * 1024 * 1024;
 
 export async function load({ cookies }) {
 	if (!isAdmin(cookies)) return { authed: false, enabled: hasAdmin() };
-	const [members, projects] = await Promise.all([listAllMembers(), hasDb() ? listProjects({ hidden: true }) : []]);
+	const [members, projects, attendance] = await Promise.all([listAllMembers(), hasDb() ? listProjects({ hidden: true }) : [], hasDb() ? listAllAttendance() : []]);
 	return {
 		authed: true,
 		ready: hasDb(),
 		members: members.sort((a, b) => a.name.localeCompare(b.name)),
 		projects,
+		attendance,
 		meetings: meetings.map(({ n, title, href }) => ({ n, title, href }))
 	};
 }
