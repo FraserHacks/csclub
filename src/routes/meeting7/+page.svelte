@@ -1,5 +1,6 @@
 <script>
 	import { SITE_URL } from '#lib/data.js';
+	import Attendance from '#lib/attendance.svelte';
 
 	const DESCRIPTION = "Meeting 7: Sprig. Build an original game in Sprig and Hack Club mails you one. You ship, we ship!";
 	const IMG = '/assets/meetings/7';
@@ -9,7 +10,7 @@
 	const FORK = 'https://github.com/hackclub/sprig/fork';
 	const ORDER = 'https://sprig-order.hackclub.dev/';
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	const metadata = `/*
 @title: MY GAME
@@ -164,6 +165,8 @@
 	</header>
 
 	<div class="guide">
+		{#if data.attendance}<Attendance attendance={data.attendance} {form} />{/if}
+
 		<section class="row">
 			<div class="text">
 				<h2>Before Thursday</h2>

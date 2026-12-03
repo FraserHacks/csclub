@@ -87,3 +87,11 @@ export async function deleteImage(url) {
 	const path = url.split(STORAGE_PATH)[1];
 	if (path) await db.storage.from(BUCKET).remove([path]).then(must);
 }
+
+export async function listAttendance(meeting) {
+	const rows = await db.from('attendance').select('member_id').eq('meeting', meeting).then(must);
+	return rows.map((r) => r.member_id);
+}
+
+export const markAttendance = (meeting, memberId) =>
+	db.from('attendance').upsert({ meeting, member_id: memberId }, { ignoreDuplicates: true }).then(must);

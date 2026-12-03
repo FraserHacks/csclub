@@ -52,3 +52,11 @@ alter table entrants enable row level security;
 alter table brackets enable row level security;
 
 insert into storage.buckets (id, name, public) values ('projects', 'projects', true);
+
+create table attendance (
+	meeting int not null,
+	member_id bigint not null references members (id) on delete cascade,
+	at timestamptz not null default now(),
+	primary key (meeting, member_id)
+);
+alter table attendance enable row level security;

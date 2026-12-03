@@ -77,3 +77,12 @@ export const defaultMembers = [
 	{ name: 'Ahmed', role: 'Vice President', exec: true, github: 'aaaaamed', projects: ['https://github.com/aaaaamed/pnake'] },
 	{ name: 'Jason Chou', role: 'Vice President', exec: true, github: 'JasonChou0105', projects: ['https://github.com/JasonChou0105/3d_hand_playground'] }
 ];
+
+const torontoNow = (now) => now.toLocaleString('sv-SE', { timeZone: 'America/Toronto' }).split(' ');
+
+export const isMeetingDay = (n, now = new Date()) => meetings.find((m) => m.n === n)?.date === torontoNow(now)[0];
+
+export function attendanceOpen(n, now = new Date()) {
+	const time = torontoNow(now)[1];
+	return isMeetingDay(n, now) && time >= '10:56' && time < '12:16';
+}
