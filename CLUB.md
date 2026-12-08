@@ -38,6 +38,7 @@ Build cool things, win prizes, compete, and take home a 3D printed trinket every
 3. **LED coin cell keychain:** learn to solder and design your own case.
 4. **[Personal site](https://cs.fraserhacks.dev/meeting4):** build your own website and put it online for free. Bring a laptop!
 5. **[Sprig](https://cs.fraserhacks.dev/meeting7):** every player is a creator. Build an original game and we'll personally mail you one!
+6. **[Sprig part 2](https://cs.fraserhacks.dev/meeting8):** turn the basics into your own original game with levels, score, winning and losing.
 
 ## Competitions
 

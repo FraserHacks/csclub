@@ -105,7 +105,7 @@ ${body}
 			title: 'CSS',
 			about: 'CSS is the looks. Each rule picks some tags, then sets colours, sizes and spacing.',
 			steps: [
-				'Everything goes in the <style> tag inside <head>.',
+				'Everything goes in the \x3Cstyle> tag inside <head>.',
 				'body { } styles the whole page. h1 { } styles every <h1>.',
 				'Change the colours. Any hex code works, like #5bc0de.',
 				'max-width keeps text from stretching across huge screens.'
