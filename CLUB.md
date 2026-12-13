@@ -18,7 +18,6 @@ Build cool things, win prizes, compete, and take home a 3D printed trinket every
 
 - Darsh Gupta: President
 - Yichen Li: Vice President
-- Jason Chou: Vice President
 
 ## Why join
 
