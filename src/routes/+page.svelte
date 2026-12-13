@@ -389,6 +389,6 @@
 <footer>
 	<div class="wrap">
 		<a class="brand" href="#top"><img src="/assets/logo_small.webp" alt="" width="40" height="40" loading="lazy"><span>Fraser Comp Sci Club</span></a>
-		<span>Made by <a href="https://github.com/darshg321" target="_blank" rel="noopener">Darsh</a></span>
+		<span>Made by <a href="https://www.darsh.app" target="_blank" rel="noopener">Darsh Gupta</a></span>
 	</div>
 </footer>
